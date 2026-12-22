@@ -137,6 +137,9 @@ self.addEventListener('fetch', (event) => {
   }
   if (request.mode === 'navigate') {
     event.respondWith(shellPage(request));
+  } else if (url.pathname.startsWith(`${DICTIONARY_PATH}definitions/`)) {
+    // definitions.ts keeps the versioned packs, even on the first visit.
+    return;
   } else if (url.pathname.startsWith(DICTIONARY_PATH)) {
     event.respondWith(staleWhileRevalidate(event));
   } else {

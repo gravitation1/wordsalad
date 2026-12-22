@@ -1390,6 +1390,11 @@ export function useWordSaladGame(
     }
 
     const handleKeyDown = (event: KeyboardEvent) => {
+      // An open modal owns the keyboard; don't drive the game behind it.
+      if (document.querySelector('dialog[open]') !== null) {
+        return;
+      }
+
       // Ctrl/Cmd+Backspace clears the whole word (matches OS text editing).
       if (
         (event.metaKey || event.ctrlKey) &&
@@ -1406,11 +1411,6 @@ export function useWordSaladGame(
 
       // Leave other keyboard shortcuts (copy, reload, select-all, ...) alone.
       if (event.metaKey || event.ctrlKey || event.altKey) {
-        return;
-      }
-
-      // An open modal owns the keyboard; don't drive the game behind it.
-      if (document.querySelector('dialog[open]') !== null) {
         return;
       }
 

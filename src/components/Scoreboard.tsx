@@ -39,6 +39,7 @@ interface ScoreboardProps {
   feedback: GameFeedback | null;
   // Passed through to the word drum's found-word rows.
   definitionUrl: (word: string) => string;
+  onDefine: (word: string) => void;
   foldLetter: (letter: string) => string;
   // For the celebration burst's letter tiles.
   saladLetters: readonly string[];
@@ -212,6 +213,7 @@ export function Scoreboard({
   celebration,
   feedback,
   definitionUrl,
+  onDefine,
   foldLetter,
   saladLetters,
   requiredCharacters,
@@ -967,6 +969,7 @@ export function Scoreboard({
       <WordDrum
         admittingGaps={admittingGaps}
         definitionUrl={definitionUrl}
+        onDefine={onDefine}
         foldLetter={foldLetter}
         huntOrigin={huntOrigin}
         inputWord={inputWord}

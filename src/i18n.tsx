@@ -183,6 +183,10 @@ export interface Messages {
   howToPlayHints: string;
   howToPlayTypeHint: string;
   closeButton: string;
+  definitionLoading: string;
+  definitionMissing: string;
+  definitionFailed: string;
+  definitionLink: string;
   levelName: (level: string) => string;
   thresholdFrom: (points: number) => string;
   feedbackText: (feedback: GameFeedback) => string;
@@ -415,6 +419,10 @@ const EN: Messages = {
   howToPlayHints: `A hint reveals the shortest missing word. It scores nothing, and its points come off the board's maximum — so each hint lowers the best rank you can still reach.`,
   howToPlayTypeHint: 'Type to spell',
   closeButton: 'Close',
+  definitionLoading: 'Loading definition…',
+  definitionMissing: 'No saved definition for this word.',
+  definitionFailed: 'Couldn’t load definitions. Try again when you’re online.',
+  definitionLink: 'View on Wiktionary',
   levelName: (level) => level,
   thresholdFrom: (points) =>
     `from ${points} pt${plural('en', points, { one: '', other: 's' })}`,
@@ -697,6 +705,10 @@ const FR: Messages = {
     'Un indice révèle le mot manquant le plus court. Il ne rapporte rien, et ses points sont retirés du maximum du plateau : chaque indice abaisse donc le meilleur rang encore accessible.',
   howToPlayTypeHint: 'Tapez pour épeler',
   closeButton: 'Fermer',
+  definitionLoading: 'Chargement de la définition…',
+  definitionMissing: 'Aucune définition enregistrée pour ce mot.',
+  definitionFailed: 'Définitions indisponibles. Réessayez une fois en ligne.',
+  definitionLink: 'Voir sur le Wiktionnaire',
   levelName: (level) => LEVELS_FR[level] ?? level,
   thresholdFrom: (points) =>
     `à partir de ${points} pt${plural('fr', points, { one: '', other: 's' })}`,
@@ -981,6 +993,11 @@ const ES: Messages = {
     'Una pista revela la palabra más corta que falta. No suma puntos, y sus puntos se restan del máximo del tablero: cada pista baja el mejor rango que aún puedes alcanzar.',
   howToPlayTypeHint: 'Escribe para deletrear',
   closeButton: 'Cerrar',
+  definitionLoading: 'Cargando definición…',
+  definitionMissing: 'No hay una definición guardada para esta palabra.',
+  definitionFailed:
+    'No se pudieron cargar las definiciones. Vuelve a intentarlo con conexión.',
+  definitionLink: 'Ver en Wikcionario',
   levelName: (level) => LEVELS_ES[level] ?? level,
   thresholdFrom: (points) =>
     `desde ${points} pt${plural('es', points, { one: '', other: 's' })}`,
@@ -1260,6 +1277,11 @@ const DE: Messages = {
     'Ein Tipp verrät das kürzeste fehlende Wort. Er bringt keine Punkte, und seine Punkte werden vom Maximum des Bretts abgezogen — jeder Tipp senkt also den besten noch erreichbaren Rang.',
   howToPlayTypeHint: 'Tippen zum Buchstabieren',
   closeButton: 'Schließen',
+  definitionLoading: 'Definition wird geladen…',
+  definitionMissing: 'Für dieses Wort ist keine Definition gespeichert.',
+  definitionFailed:
+    'Definitionen konnten nicht geladen werden. Versuche es erneut, wenn du online bist.',
+  definitionLink: 'Im Wiktionary ansehen',
   levelName: (level) => LEVELS_DE[level] ?? level,
   thresholdFrom: (points) => `ab ${points} Pkt.`,
   feedbackText: (feedback) => {
@@ -1547,6 +1569,11 @@ const IT: Messages = {
     'Un suggerimento rivela la parola mancante più corta. Non dà punti, e i suoi punti vengono tolti dal massimo del tabellone: ogni suggerimento abbassa il miglior grado ancora raggiungibile.',
   howToPlayTypeHint: 'Digita per comporre',
   closeButton: 'Chiudi',
+  definitionLoading: 'Caricamento della definizione…',
+  definitionMissing: 'Nessuna definizione salvata per questa parola.',
+  definitionFailed:
+    'Impossibile caricare le definizioni. Riprova quando sei online.',
+  definitionLink: 'Vedi su Wikizionario',
   levelName: (level) => LEVELS_IT[level] ?? level,
   thresholdFrom: (points) => `da ${points} pt`,
   feedbackText: (feedback) => {
@@ -1831,6 +1858,11 @@ const PT: Messages = {
     'Uma dica revela a palavra mais curta que falta. Ela não pontua, e seus pontos saem do máximo do tabuleiro — assim cada dica reduz o melhor nível que você ainda pode alcançar.',
   howToPlayTypeHint: 'Digite para soletrar',
   closeButton: 'Fechar',
+  definitionLoading: 'Carregando definição…',
+  definitionMissing: 'Não há definição salva para esta palavra.',
+  definitionFailed:
+    'Não foi possível carregar as definições. Tente novamente quando estiver online.',
+  definitionLink: 'Ver no Wikcionário',
   levelName: (level) => LEVELS_PT[level] ?? level,
   thresholdFrom: (points) =>
     `a partir de ${points} pt${plural('pt', points, { one: '', other: 's' })}`,
@@ -2103,6 +2135,11 @@ const NL: Messages = {
     'Een hint onthult het kortste ontbrekende woord. Hij levert niets op, en zijn punten gaan van het maximum van het bord af — elke hint verlaagt dus de beste rang die je nog kunt halen.',
   howToPlayTypeHint: 'Typ om te spellen',
   closeButton: 'Sluiten',
+  definitionLoading: 'Definitie laden…',
+  definitionMissing: 'Er is geen definitie voor dit woord opgeslagen.',
+  definitionFailed:
+    'Kan de definities niet laden. Probeer het opnieuw als je online bent.',
+  definitionLink: 'Bekijk op WikiWoordenboek',
   levelName: (level) => LEVELS_NL[level] ?? level,
   thresholdFrom: (points) =>
     `vanaf ${points} ${plural('nl', points, { one: 'pt', other: 'ptn' })}`,
@@ -2340,6 +2377,11 @@ const JA: Messages = {
     'ヒントは未発見の最短単語を明かします。得点にはならず、その点数はボードの最大値から差し引かれるため、ヒントを使うたびに到達できる最高ランクが下がります。',
   howToPlayTypeHint: '文字を入力',
   closeButton: '閉じる',
+  definitionLoading: '定義を読み込んでいます…',
+  definitionMissing: 'この単語の定義は保存されていません。',
+  definitionFailed:
+    '定義を読み込めませんでした。オンラインのときにもう一度お試しください。',
+  definitionLink: 'ウィクショナリーで見る',
   levelName: (level) => LEVELS_JA[level] ?? level,
   thresholdFrom: (points) => `${points}ポイントから`,
   feedbackText: (feedback) => {
@@ -2579,6 +2621,10 @@ const KO: Messages = {
     '힌트는 아직 찾지 못한 가장 짧은 단어를 알려 줍니다. 점수는 없고, 그 점수만큼 보드의 최대 점수에서 빠지므로 힌트를 쓸 때마다 도달할 수 있는 최고 등급이 낮아집니다.',
   howToPlayTypeHint: '글자를 입력',
   closeButton: '닫기',
+  definitionLoading: '뜻을 불러오는 중…',
+  definitionMissing: '이 단어의 뜻이 저장되어 있지 않아요.',
+  definitionFailed: '뜻을 불러올 수 없어요. 온라인 상태에서 다시 시도하세요.',
+  definitionLink: '위키낱말사전에서 보기',
   levelName: (level) => LEVELS_KO[level] ?? level,
   thresholdFrom: (points) => `${points}점부터`,
   feedbackText: (feedback) => {
@@ -2799,6 +2845,10 @@ const ZH: Messages = {
     '提示会揭示尚未找到的最短单词。它不计分，其分数会从全盘最高分中扣除——因此每次提示都会降低你仍可达到的最高等级。',
   howToPlayTypeHint: '输入字母',
   closeButton: '关闭',
+  definitionLoading: '正在加载释义…',
+  definitionMissing: '此词没有已保存的释义。',
+  definitionFailed: '无法加载释义，请联网后重试。',
+  definitionLink: '在维基词典中查看',
   levelName: (level) => LEVELS_ZH[level] ?? level,
   thresholdFrom: (points) => `${points} 分起`,
   feedbackText: (feedback) => {
@@ -3074,6 +3124,11 @@ const RU: Messages = {
     'Подсказка открывает самое короткое ненайденное слово. Она не приносит очков, а её очки вычитаются из максимума доски — так что каждая подсказка снижает лучший ранг, которого ещё можно достичь.',
   howToPlayTypeHint: 'Печатайте буквы',
   closeButton: 'Закрыть',
+  definitionLoading: 'Загрузка определения…',
+  definitionMissing: 'Для этого слова нет сохранённого определения.',
+  definitionFailed:
+    'Не удалось загрузить определения. Повторите попытку при подключении к сети.',
+  definitionLink: 'Открыть в Викисловаре',
   levelName: (level) => LEVELS_RU[level] ?? level,
   thresholdFrom: (points) => `от ${points} очк.`,
   feedbackText: (feedback) => {

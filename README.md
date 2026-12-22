@@ -90,6 +90,24 @@ Each derived word list carries its own source license — attribution or
 file-scoped copyleft, none reaching the game code — documented in
 [public/dictionaries/LICENSES.md](public/dictionaries/LICENSES.md).
 
+## Definitions
+
+Tap a found word to see up to two English definitions from Wiktionary.
+The dialog links to the full entry, including when a definition is unavailable.
+Opening the original word link in a new tab still goes directly to Wiktionary.
+
+The active word list’s compressed definition pack downloads in the background
+after the board loads. The browser keeps it for offline use when storage is
+available. Word lookups never send a request to a third party.
+
+To refresh the packs, download the gzipped JSONL extracts for each language
+from [Kaikki’s English Wiktionary data](https://kaikki.org/dictionary/) into
+a directory outside the repository. Name them `English.jsonl.gz`,
+`French.jsonl.gz`, etc. Run `python3 scripts/build-definitions.py /path/to/downloads`
+or append a language code such as `en` to build one pack. Update the cache
+version in `src/definitions.ts` and the dump date in the
+[data credits](public/dictionaries/LICENSES.md) before publishing a refresh.
+
 ## License
 
 [MIT](LICENSE)

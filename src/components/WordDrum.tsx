@@ -32,6 +32,7 @@ interface WordDrumProps {
   // Where a found word's definition lives (dictionary- and UI-language
   // aware; the rows are surface forms, exactly what definitions key on).
   definitionUrl: (word: string) => string;
+  onDefine: (word: string) => void;
   // The rows a restart wiped, as a one-shot: their ghosts fly up out of
   // the drum toward the Restart pill that took them.
   restartExit: RestartExit | null;
@@ -116,6 +117,7 @@ export function WordDrum({
   admittingGaps,
   huntOrigin,
   definitionUrl,
+  onDefine,
   foldLetter,
   inputWord,
   onPrefill,
@@ -1075,7 +1077,27 @@ export function WordDrum({
                       : ''
                   }`}
                   data-hinted={found.hinted}
+                  aria-haspopup="dialog"
                   href={definitionUrl(found.word)}
+                  onClick={(event) => {
+                    // Preserve the full entry for open-in-new-tab gestures.
+                    if (
+                      event.metaKey ||
+                      event.ctrlKey ||
+                      event.shiftKey ||
+                      event.altKey ||
+                      event.button !== 0
+                    ) {
+                      return;
+                    }
+                    event.preventDefault();
+                    onDefine(found.word);
+                  }}
+                  onKeyDown={(event) => {
+                    if (event.key === 'Enter') {
+                      event.stopPropagation();
+                    }
+                  }}
                   rel="noreferrer"
                   target="_blank"
                 >

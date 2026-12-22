@@ -4,6 +4,7 @@ import { StrictMode } from 'react';
 import { createRoot } from 'react-dom/client';
 
 import { App } from './App';
+import { loadDefinitions } from './definitions';
 import { dictionaryById, dictionaryFile } from './game/dictionaries';
 import { CATALOGS, resolveLocale } from './i18n';
 import {
@@ -80,6 +81,10 @@ void loadDictionary().then(
         <App dictionary={dictionary} spec={spec} />
       </StrictMode>,
     );
+    // The board is playable before its optional definitions download.
+    window.setTimeout(() => {
+      void loadDefinitions(spec.id).catch(() => undefined);
+    }, 1000);
   },
   (error: unknown) => {
     root.render(

@@ -1,3 +1,5 @@
+import englishTitles from './englishTitles.json';
+
 // A playable dictionary is a word list plus the orthographic contract that
 // makes it playable: which letters exist on a board, how surface spellings
 // relate to what the player types (folding), and where a found word's
@@ -24,7 +26,12 @@ export interface DictionarySpec {
   // Surface spelling (any case) -> uppercase play key drawn from `letters`.
   fold: (text: string) => string;
   // Where a found surface form's definition lives, given the UI locale.
-  definitionUrl: (word: string, uiLocale: string) => string;
+  // A lemma from the source already has the correct capitalization.
+  definitionUrl: (
+    word: string,
+    uiLocale: string,
+    exactCase?: boolean,
+  ) => string;
 }
 
 const LATIN_LETTERS = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
@@ -47,8 +54,8 @@ function wiktionaryUrl(
   anchor: string,
   toEntry: (word: string) => string = (word) => word.toLocaleLowerCase(lang),
 ): DictionarySpec['definitionUrl'] {
-  return (word, uiLocale) => {
-    const form = encodeURIComponent(toEntry(word));
+  return (word, uiLocale, exactCase = false) => {
+    const form = encodeURIComponent(exactCase ? word : toEntry(word));
     return uiLocale === lang
       ? `https://${lang}.wiktionary.org/wiki/${form}`
       : `https://en.wiktionary.org/wiki/${form}#${anchor}`;
@@ -64,7 +71,11 @@ const EN_DICTIONARY: DictionarySpec = {
   fold: (text) => text.toUpperCase(),
   // Wiktionary for English too — the app's only definition host.
   // Merriam-Webster is the curation reference (README), not a runtime link.
-  definitionUrl: wiktionaryUrl('en', 'English'),
+  definitionUrl: wiktionaryUrl('en', 'English', (word) =>
+    Object.hasOwn(englishTitles, word)
+      ? englishTitles[word as keyof typeof englishTitles]
+      : word.toLowerCase(),
+  ),
 };
 
 // French folds as the French game tradition does — accents strip, ligatures

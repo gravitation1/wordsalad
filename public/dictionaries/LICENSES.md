@@ -64,3 +64,18 @@ GPLv2 / GPLv3), expanded to inflected forms, with common person and place
 names removed. This file is distributed under the
 [GPLv2](licenses/GPLv2.txt) or [GPLv3](licenses/GPLv3.txt) at your
 option; its preferred modifiable form is the list itself.
+
+## definitions/*.json.gz — CC BY-SA 4.0
+
+The definition packs adapt text by [English Wiktionary contributors](https://en.wiktionary.org/wiki/Wiktionary:Copyrights)
+from the October 1, 2026 dump, extracted using
+[Wiktextract via Kaikki.org](https://kaikki.org/dictionary/). The packs are
+distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
+The game links each word and referenced lemma back to its source entry, where
+the page history identifies contributors.
+
+The extraction script selects up to two senses for playable words, prioritizes
+general usage, normalizes whitespace and punctuation, and supplies base-word
+meanings for inflections and alternate forms where available. It omits examples,
+quotations, pronunciations, and most annotations. The packs are independent of
+the playable lists and their licenses.

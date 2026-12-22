@@ -2,6 +2,7 @@ import { useEffect, useRef, useState } from 'react';
 
 import { AchievementsDialog } from './components/AchievementsDialog';
 import { CustomGameModal } from './components/CustomGameModal';
+import { DefinitionDialog } from './components/DefinitionDialog';
 import { GameControls } from './components/GameControls';
 import { HistoryDialog } from './components/HistoryDialog';
 import { HowToPlayDialog } from './components/HowToPlayDialog';
@@ -136,6 +137,7 @@ function AppBody({
   const [achievements, setAchievements] = useState<AchievementsSnapshot | null>(
     null,
   );
+  const [definition, setDefinition] = useState<string | null>(null);
   const [customOpen, setCustomOpen] = useState(false);
   const [howToPlayOpen, setHowToPlayOpen] = useState(false);
   const [soundOn, setSoundOn] = useState(loadSoundEnabled);
@@ -357,6 +359,15 @@ function AppBody({
         data-testid="game-board"
         key={game.gameId}
       >
+        {definition !== null && (
+          <DefinitionDialog
+            spec={spec}
+            word={definition}
+            onClose={() => {
+              setDefinition(null);
+            }}
+          />
+        )}
         <Scoreboard
           barDrainRef={lastBarWidth}
           newGameRef={newGameRef}
@@ -364,6 +375,7 @@ function AppBody({
           celebration={game.celebration}
           challengeScore={game.challengeScore}
           minimumLength={game.minimumLength}
+          onDefine={setDefinition}
           definitionUrl={(word) => spec.definitionUrl(word, t.locale)}
           foldLetter={spec.fold}
           feedback={game.feedback}
