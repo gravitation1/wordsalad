@@ -2166,17 +2166,13 @@ describe('App', () => {
   it('matches digit shortcuts by physical position on shifted layouts', () => {
     render(<App dictionary={REAL_DICTIONARY} />);
     submitWord('test');
-    expect(screen.getByTestId('words-header')).toHaveTextContent(
-      'Words (181 remaining)', // was found=1
-    );
+    expect(screen.getByRole('link', { name: 'TEST' })).toBeInTheDocument();
 
     // AZERTY's unshifted 2 key types 'é' — a letter, so it stays letter
     // input (rejected on this board) rather than firing Restart: the
     // found word survives.
     fireEvent.keyDown(document, { key: 'é', code: 'Digit2' });
-    expect(screen.getByTestId('words-header')).toHaveTextContent(
-      'Words (181 remaining)', // was found=1
-    );
+    expect(screen.getByRole('link', { name: 'TEST' })).toBeInTheDocument();
 
     // AZERTY's unshifted 1 key types '&': the position deals a new game.
     fireEvent.keyDown(document, { key: '&', code: 'Digit1' });
