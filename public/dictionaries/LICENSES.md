@@ -69,7 +69,9 @@ option; its preferred modifiable form is the list itself.
 
 The definition packs adapt text by [English Wiktionary contributors](https://en.wiktionary.org/wiki/Wiktionary:Copyrights)
 from the October 1, 2026 dump, extracted using
-[Wiktextract via Kaikki.org](https://kaikki.org/dictionary/). The packs are
+[Wiktextract via Kaikki.org](https://kaikki.org/dictionary/). The English
+entries for GOTH and GOTHS were adapted separately from
+[Wiktionary’s entry for goth](https://en.wiktionary.org/wiki/goth). The packs are
 distributed under [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/).
 The game links each word and referenced lemma back to its source entry, where
 the page history identifies contributors.
