@@ -5,7 +5,7 @@ type Pack = Record<string, Sense[]>;
 
 // Bump when regenerating the packs. Keep these separate from the word list
 // cache so even a first visit, before the worker takes control, works offline.
-const VERSION = '2026-10-01.2';
+const VERSION = '2026-10-01.3';
 const packs = new Map<string, Promise<Pack>>();
 
 async function readPack(id: string): Promise<Pack> {
